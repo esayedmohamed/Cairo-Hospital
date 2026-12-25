@@ -271,22 +271,31 @@ select {
   }
 
   .hero {
-    height: min(76svh, 760px);
-    min-height: 500px;
-    background-size: cover;
-    background-position: 72% center;
+    /* The source is a landscape image: preserve its full width on phones. */
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 0;
+    background-size: 100% 100%;
+    background-position: center;
   }
 
   .hero-overlay {
     align-items: center;
     justify-content: flex-end;
-    padding: 24px 18px 42px;
-    background: linear-gradient(180deg, rgba(11, 60, 93, 0.02) 35%, rgba(11, 60, 93, 0.48) 100%);
+    padding: 12px 14px 16px;
+    background: linear-gradient(180deg, rgba(11, 60, 93, 0.02) 25%, rgba(11, 60, 93, 0.58) 100%);
   }
 
   .hero-overlay h2 {
     max-width: 100%;
-    font-size: clamp(20px, 5vw, 28px);
+    font-size: clamp(15px, 4vw, 22px);
+    line-height: 1.35;
+  }
+
+  .hero-overlay .btn-big {
+    margin-top: 4px;
+    padding: 7px 16px;
+    font-size: clamp(14px, 3.8vw, 18px);
   }
 
   .navbar nav {
