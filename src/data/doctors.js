@@ -11,6 +11,8 @@ export const doctors = [
     departmentId: "cardiology",
     bio: "استشاري أمراض القلب والقسطرة التداخلية، بخبرة تزيد على 15 عامًا.",
     image: adam,
+    // مربع الوجه داخل الصورة الأصلية بالبكسل
+    crop: { x: 205, y: 20, size: 320, width: 720 },
     availableDays: [0, 2, 4],
     slots: ["09:00", "10:00", "11:00", "13:00", "14:00"],
   },
@@ -20,6 +22,8 @@ export const doctors = [
     departmentId: "neurology",
     bio: "أستاذة المخ والأعصاب، متخصصة في علاج الصداع المزمن والصرع.",
     image: rona,
+    // مربع الوجه داخل الصورة الأصلية بالبكسل
+    crop: { x: 80, y: 300, size: 300, width: 469 },
     availableDays: [1, 3],
     slots: ["10:00", "11:00", "12:00", "15:00"],
   },
@@ -29,6 +33,8 @@ export const doctors = [
     departmentId: "pediatrics",
     bio: "استشاري طب الأطفال وحديثي الولادة.",
     image: elsayed,
+    // مربع الوجه داخل الصورة الأصلية بالبكسل
+    crop: { x: 241, y: 10, size: 320, width: 720 },
     availableDays: [0, 1, 2, 3, 4],
     slots: ["09:00", "09:30", "10:00", "10:30", "11:00"],
   },
@@ -38,6 +44,8 @@ export const doctors = [
     departmentId: "dentistry",
     bio: "طبيبة أسنان متخصصة في تجميل الأسنان وزراعتها.",
     image: rode,
+    // مربع الوجه داخل الصورة الأصلية بالبكسل
+    crop: { x: 73, y: 15, size: 380, width: 600 },
     availableDays: [2, 4, 6],
     slots: ["12:00", "13:00", "14:00", "16:00"],
   },
@@ -47,6 +55,8 @@ export const doctors = [
     departmentId: "orthopedics",
     bio: "أخصائية جراحة العظام وإصابات الملاعب والعلاج الطبيعي.",
     image: roma21,
+    // مربع الوجه داخل الصورة الأصلية بالبكسل
+    crop: { x: 84, y: 120, size: 480, width: 714 },
     availableDays: [0, 2, 3],
     slots: ["09:00", "10:00", "12:00", "15:00"],
   },
