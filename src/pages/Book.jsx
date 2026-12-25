@@ -24,58 +24,68 @@ export default function Book() {
     api.getDoctors().then(setDoctors);
   }, []);
 
-  const doctor = doctors.find((d) => d.id === form.doctorId);
+  const doctor = doctors.find((item) => item.id === form.doctorId);
 
-  // هل اليوم المختار متاح للدكتور؟
   const dayAllowed = useMemo(() => {
     if (!doctor || !form.date) return true;
     const day = new Date(form.date).getDay();
     return doctor.availableDays.includes(day);
   }, [doctor, form.date]);
 
-  // الأوقات المحجوزة بالفعل (ما عدا الملغي)
   const bookedTimes = useMemo(
     () =>
       appointments
         .filter(
-          (a) =>
-            a.doctorId === form.doctorId &&
-            a.date === form.date &&
-            a.status !== "cancelled"
+          (appointment) =>
+            appointment.doctorId === form.doctorId &&
+            appointment.date === form.date &&
+            appointment.status !== "cancelled"
         )
-        .map((a) => a.time),
+        .map((appointment) => appointment.time),
     [appointments, form.doctorId, form.date]
   );
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const handleChange = (event) => {
+    const { name, value } = event.target;
     setSuccess(false);
     setError("");
-    // لو غيّر الدكتور أو التاريخ، امسح الوقت المختار
-    setForm((prev) => ({
-      ...prev,
+    setForm((previous) => ({
+      ...previous,
       [name]: value,
       ...(name === "doctorId" || name === "date" ? { time: "" } : {}),
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
 
-    if (!form.name.trim() || !form.phone.trim() || !form.doctorId || !form.date || !form.time) {
-      return setError("من فضلك املأ كل الحقول.");
+    if (
+      !form.name.trim() ||
+      !form.phone.trim() ||
+      !form.doctorId ||
+      !form.date ||
+      !form.time
+    ) {
+      return setError("من فضلك أكمل جميع البيانات.");
     }
     if (!/^01[0-25]\d{8}$/.test(form.phone)) {
-      return setError("رقم الموبايل غير صحيح (مثال: 01012345678).");
+      return setError("رقم الهاتف غير صحيح. مثال: 01012345678.");
     }
     if (!dayAllowed) {
-      return setError("الدكتور غير متاح في هذا اليوم.");
+      return setError("الطبيب غير متاح في هذا اليوم.");
     }
     if (bookedTimes.includes(form.time)) {
-      return setError("هذا الموعد محجوز بالفعل، اختر وقتًا آخر.");
+      return setError("هذا الموعد محجوز بالفعل، من فضلك اختر وقتًا آخر.");
     }
 
-    dispatch({ type: "CREATE", payload: { ...form, doctorName: doctor.name, service: doctor.departmentId } });
+    dispatch({
+      type: "CREATE",
+      payload: {
+        ...form,
+        doctorName: doctor.name,
+        service: doctor.departmentId,
+      },
+    });
     setSuccess(true);
     setForm({ name: "", phone: "", doctorId: "", date: "", time: "" });
   };
@@ -85,32 +95,63 @@ export default function Book() {
       <h2>احجز موعدك</h2>
 
       <form className="form" onSubmit={handleSubmit}>
-        <input name="name" placeholder="الاسم بالكامل" value={form.name} onChange={handleChange} />
-        <input name="phone" placeholder="رقم الموبايل" value={form.phone} onChange={handleChange} />
+        <input
+          name="name"
+          placeholder="الاسم بالكامل"
+          aria-label="الاسم بالكامل"
+          value={form.name}
+          onChange={handleChange}
+        />
+        <input
+          name="phone"
+          type="tel"
+          placeholder="رقم الهاتف"
+          aria-label="رقم الهاتف"
+          value={form.phone}
+          onChange={handleChange}
+        />
 
-        <select name="doctorId" value={form.doctorId} onChange={handleChange}>
+        <select
+          name="doctorId"
+          value={form.doctorId}
+          onChange={handleChange}
+          aria-label="اختر الطبيب"
+        >
           <option value="">اختر الطبيب</option>
-          {doctors.map((d) => (
-            <option key={d.id} value={d.id}>{d.name}</option>
+          {doctors.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.name}
+            </option>
           ))}
         </select>
 
-        <input type="date" name="date" min={today()} value={form.date} onChange={handleChange} />
-        {!dayAllowed && <p className="error">الدكتور غير متاح في هذا اليوم.</p>}
+        <input
+          type="date"
+          name="date"
+          min={today()}
+          value={form.date}
+          onChange={handleChange}
+          aria-label="تاريخ الموعد"
+        />
+        {!dayAllowed && (
+          <p className="error">الطبيب غير متاح في هذا اليوم.</p>
+        )}
 
         {doctor && form.date && dayAllowed && (
-          <div className="slots">
-            {doctor.slots.map((t) => {
-              const taken = bookedTimes.includes(t);
+          <div className="slots" aria-label="الأوقات المتاحة">
+            {doctor.slots.map((slot) => {
+              const taken = bookedTimes.includes(slot);
               return (
                 <button
                   type="button"
-                  key={t}
+                  key={slot}
                   disabled={taken}
-                  className={`slot ${form.time === t ? "selected" : ""}`}
-                  onClick={() => setForm((p) => ({ ...p, time: t }))}
+                  className={`slot ${form.time === slot ? "selected" : ""}`}
+                  onClick={() =>
+                    setForm((previous) => ({ ...previous, time: slot }))
+                  }
                 >
-                  {t}
+                  {slot}
                 </button>
               );
             })}
@@ -118,9 +159,15 @@ export default function Book() {
         )}
 
         {error && <p className="error">{error}</p>}
-        {success && <p className="success">✅ تم تسجيل الحجز بنجاح، في انتظار التأكيد.</p>}
+        {success && (
+          <p className="success">
+            ✅ تم تسجيل طلب الحجز بنجاح، وهو في انتظار التأكيد.
+          </p>
+        )}
 
-        <button className="btn" type="submit">تأكيد الحجز</button>
+        <button className="btn" type="submit">
+          تأكيد الحجز
+        </button>
       </form>
     </section>
   );
