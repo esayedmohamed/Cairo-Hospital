@@ -81,35 +81,177 @@ p {
   color: #fff;
 }
 
-/* اعرض صورة الغلاف كاملة بدل قص أطرافها */
+/* ++++++++++++++++++++++ */
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
 .hero {
-  min-height: min(760px, 88vh);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
   height: 88vh;
+  min-height: 600px;
+  max-height: 760px;
   background-color: #eaf3f7;
-  background-size: contain;
+  overflow: hidden;
+}
+
+/* Background image - Behind */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-image: url("/images/overlay.png");
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
+/* Hero content */
 .hero-overlay {
-  min-height: inherit;
+  position: relative;
+  width: 100%;
   height: 100%;
-  background: rgba(11, 60, 93, 0.12);
+  min-height: inherit;
+
+  background-color: rgba(11, 60, 93, 0.12);
+
   display: flex;
   justify-content: center;
-  align-items: flex-end;
+  align-items: center;
   flex-direction: column;
   gap: 24px;
+
   padding: 24px clamp(20px, 6vw, 80px);
   text-align: center;
   color: #fff;
 }
 
+/* Girl image - Always centered */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100%;
+  height: 100%;
+
+  background-image: url("/images/hero.png");
+  background-size: contain;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+
+  pointer-events: none;
+}
+
+/* Heading */
 .hero-overlay h2 {
   max-width: 520px;
   color: #fff;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+  .hero {
+    height: 75vh;
+    min-height: 550px;
+  }
+
+  .hero::after {
+    background-size: auto 90%;
+    background-position: center bottom;
+  }
+
+  .hero-overlay {
+    padding: 24px 30px;
+  }
+
+  .hero-overlay h2 {
+    max-width: 420px;
+    font-size: 28px;
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 767px) {
+  .hero {
+    height: 680px;
+    min-height: 680px;
+    max-height: none;
+  }
+
+  .hero::before {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero::after {
+    width: 100%;
+    height: 100%;
+
+    background-size: auto 70%;
+    background-position: center bottom;
+  }
+
+  .hero-overlay {
+    justify-content: flex-start;
+    padding: 35px 16px 0;
+    gap: 16px;
+  }
+
+  .hero-overlay h2 {
+    max-width: 100%;
+    font-size: 24px;
+    line-height: 1.5;
+  }
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .hero {
+    height: 620px;
+    min-height: 620px;
+  }
+
+  .hero::after {
+    background-size: auto 65%;
+    background-position: center bottom;
+  }
+
+  .hero-overlay {
+    padding: 30px 14px 0;
+  }
+
+  .hero-overlay h2 {
+    font-size: 21px;
+  }
+}
+
+/* +++++++++++++++++++++++ */
+
+
 
 .stats {
   display: flex;

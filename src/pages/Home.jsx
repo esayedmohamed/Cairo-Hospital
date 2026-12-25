@@ -10,7 +10,7 @@ function Home() {
       <section
         className="hero"
         style={{ backgroundImage: `url(${hospital.heroImage})` }}
-        aria-label="صورة رئيسية لمستشفى الأمل التخصصي"
+        aria-label="صورة رئيسية لمستشفى القاهرة التخصصي"
       >
         <div className="hero-overlay">
           <h2>{hospital.tagline}</h2>
