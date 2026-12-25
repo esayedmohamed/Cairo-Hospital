@@ -1,5 +1,5 @@
 
-import heroImage  from "/images/hero.png"
+import heroImage  from "/images/hero3.png"
 export const hospital = {
   name: "مستشفى الأمل التخصصي",
   tagline: "رعاية طبية بمعايير عالمية، بقلب إنساني",
